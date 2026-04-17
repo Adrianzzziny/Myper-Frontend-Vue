@@ -17,6 +17,7 @@ const emit = defineEmits<{
     <table class="w-full text-sm text-left text-gray-500">
       <thead class="text-xs text-gray-700 uppercase bg-gray-50">
         <tr>
+          <th class="px-6 py-3">ID</th>
           <th class="px-6 py-3">Nombre</th>
           <th class="px-6 py-3">Username</th>
           <th class="px-6 py-3">Email</th>
@@ -32,6 +33,7 @@ const emit = defineEmits<{
         </tr>
 
         <tr v-else v-for="user in users" :key="user.id" class="bg-white border-b hover:bg-gray-50">
+          <td class="px-6 py-4 font-medium text-gray-900">{{ user.id }}</td>
           <td class="px-6 py-4 font-medium text-gray-900">{{ user.name }}</td>
           <td class="px-6 py-4">{{ user.username }}</td>
           <td class="px-6 py-4">{{ user.email }}</td>

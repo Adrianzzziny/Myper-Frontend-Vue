@@ -32,12 +32,20 @@ export function useUsers() {
     users.value = users.value.filter(u => u.id !== id);
   };
 
+  const updateUser = (updatedUser: User) => {
+  const index = users.value.findIndex(u => u.id === updatedUser.id);
+  if (index !== -1) {
+    users.value[index] = { ...updatedUser };
+  }
+};
+
   onMounted(loadUsers);
 
   return {
     users,
     isLoading,
     addUser,
-    deleteUser
+    deleteUser,
+    updateUser
   };
 }
